@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ミニマリストインテリアで心を整える — Lumina Blog</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{padding-top:72px;background:var(--bg-soft);}
+    .article-outer{max-width:1200px;margin:0 auto;padding:40px 24px 80px;}
+    .article-layout{display:grid;grid-template-columns:1fr 272px;gap:44px;align-items:start;}
+    @media(max-width:860px){.article-layout{grid-template-columns:1fr;}.article-sidebar{display:none;}}
+    .breadcrumb{display:flex;align-items:center;gap:8px;font-size:0.84rem;color:var(--text-muted);margin-bottom:32px;flex-wrap:wrap;font-weight:500;}
+    .breadcrumb a{color:var(--primary);text-decoration:none;transition:color 0.3s;}
+    .breadcrumb a:hover{color:#3730a3;}
+    .article-card-wrap{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-card);overflow:hidden;border:1px solid var(--glass-border);}
+    .article-header{padding:44px 52px 32px;border-bottom:1px solid rgba(99,102,241,0.1);}
+    @media(max-width:640px){.article-header{padding:28px 24px 22px;}}
+    .article-genre{margin-bottom:16px;}
+    .article-title{font-size:clamp(1.65rem,3.8vw,2.5rem);font-weight:800;line-height:1.35;margin-bottom:22px;color:var(--text-primary);letter-spacing:-0.02em;text-align:center;}
+    .article-meta{display:flex;align-items:center;gap:20px;font-size:0.86rem;color:var(--text-muted);justify-content:center;flex-wrap:wrap;font-weight:500;}
+    .article-hero-img{width:100%;aspect-ratio:16/8;object-fit:cover;}
+    .article-body{padding:44px 52px 52px;}
+    @media(max-width:640px){.article-body{padding:28px 22px 36px;}}
+    .article-body p{margin-bottom:22px;font-size:1.02rem;line-height:1.95;color:var(--text-body);}
+    .article-body h2{font-size:1.5rem;font-weight:800;color:var(--text-primary);margin:50px 0 20px;padding-bottom:14px;position:relative;letter-spacing:-0.01em;}
+    .article-body h2::after{content:'';position:absolute;left:0;bottom:0;width:56px;height:3px;background:var(--grad-main);border-radius:2px;}
+    .article-body h3{font-size:1.12rem;font-weight:700;color:#3730a3;margin:32px 0 14px;}
+    .article-body strong{color:#4338ca;font-weight:700;}
+    .highlight-text{font-size:1.06em;color:#dc2626;font-weight:700;}
+    .teal-text{font-size:1.04em;color:#0d9488;font-weight:700;}
+    .large-text{font-size:1.14em;line-height:1.9;}
+    .article-body blockquote{margin:28px 0;padding:22px 28px;border-left:4px solid var(--primary);background:rgba(79,70,229,0.05);border-radius:0 var(--radius-sm) var(--radius-sm) 0;color:#4b5563;font-style:italic;font-size:1.02rem;}
+    .article-body .inline-img{width:100%;border-radius:var(--radius-md);margin:28px 0;border:1px solid var(--glass-border);transition:var(--transition);display:block;}
+    .article-body .inline-img:hover{transform:scale(1.01);box-shadow:var(--glow-md);}
+    .article-body .img-caption{text-align:center;font-size:0.83rem;color:var(--text-muted);margin-top:-18px;margin-bottom:28px;font-weight:500;}
+    .article-body .img-half{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0;}
+    .article-body .img-half img{width:100%;border-radius:var(--radius-sm);border:1px solid var(--glass-border);}
+    .article-body .img-third{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0;}
+    .article-body .img-third img{width:100%;border-radius:var(--radius-sm);border:1px solid var(--glass-border);aspect-ratio:1;object-fit:cover;}
+    .info-box{background:rgba(79,70,229,0.05);border:1px solid rgba(79,70,229,0.2);border-radius:var(--radius-md);padding:24px 28px;margin:28px 0;}
+    .info-box-title{font-weight:800;color:var(--primary);margin-bottom:10px;font-size:0.92rem;letter-spacing:0.04em;}
+    .checklist{list-style:none;display:flex;flex-direction:column;gap:8px;margin:16px 0;}
+    .checklist li{display:flex;align-items:flex-start;gap:12px;padding:10px 16px;background:#fff;border-radius:var(--radius-sm);border:1px solid var(--glass-border);font-size:1.02rem;color:var(--text-body);box-shadow:var(--shadow-card);}
+    .checklist li::before{content:'✓';color:var(--primary);font-weight:800;flex-shrink:0;margin-top:2px;}
+    .principle-card{background:#fff;border:1.5px solid var(--glass-border);border-radius:var(--radius-md);padding:22px 26px;margin:14px 0;transition:var(--transition);display:flex;gap:18px;align-items:flex-start;box-shadow:var(--shadow-card);}
+    .principle-card:hover{border-color:rgba(79,70,229,0.35);transform:translateX(4px);box-shadow:var(--glow-sm);}
+    .principle-icon{font-size:1.8rem;flex-shrink:0;}
+    .principle-title{font-weight:800;color:var(--primary);margin-bottom:6px;font-size:1rem;}
+    .color-palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0;}
+    .color-swatch{aspect-ratio:1;border-radius:var(--radius-sm);border:1px solid rgba(0,0,0,0.08);display:flex;flex-direction:column;justify-content:flex-end;padding:8px;font-size:0.68rem;color:rgba(0,0,0,0.55);font-weight:500;}
+    .article-sidebar{position:sticky;top:90px;}
+    .toc-card{background:#fff;border:1px solid var(--glass-border);border-radius:var(--radius-md);padding:24px;box-shadow:var(--shadow-card);margin-bottom:20px;}
+    .toc-title{font-size:0.88rem;font-weight:800;color:var(--text-primary);margin-bottom:16px;letter-spacing:0.05em;display:flex;align-items:center;gap:8px;}
+    .toc-list{list-style:none;display:flex;flex-direction:column;gap:2px;}
+    .toc-list a{display:block;padding:8px 12px;border-radius:var(--radius-sm);color:#6b7280;text-decoration:none;font-size:0.84rem;line-height:1.5;transition:var(--transition);border-left:2px solid transparent;font-weight:500;}
+    .toc-list a:hover,.toc-list a.active{color:var(--primary);background:rgba(79,70,229,0.07);border-left-color:var(--primary);}
+    .toc-list .toc-sub a{padding-left:24px;font-size:0.8rem;}
+    .article-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:52px;padding:40px 52px 0;border-top:1px solid rgba(99,102,241,0.1);}
+    @media(max-width:640px){.article-nav{padding:32px 22px 0;grid-template-columns:1fr;}}
+    .nav-btn{background:#fff;border:1.5px solid var(--glass-border);border-radius:var(--radius-md);padding:18px 22px;text-decoration:none;transition:var(--transition);display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow-card);}
+    .nav-btn:hover{border-color:rgba(79,70,229,0.4);transform:translateY(-3px);box-shadow:var(--glow-sm);}
+    .nav-btn-label{font-size:0.76rem;color:var(--text-muted);letter-spacing:0.04em;font-weight:600;}
+    .nav-btn-title{font-size:0.92rem;color:var(--text-primary);font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .nav-btn.next{text-align:right;}
+    .home-btn-wrap{text-align:center;padding:28px 52px 0;}
+    @media(max-width:640px){.home-btn-wrap{padding:24px 22px 0;}}
+  </style>
+</head>
+<body>
+<div class="page-bg"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+<div class="geo-shapes"><div class="geo-tri-1"></div><div class="geo-diamond-2"></div><div class="geo-ring-2"></div></div>
+
+<header class="site-header" id="header">
+  <a href="index.html" class="logo">✦ Lumina</a>
+  <nav><ul class="header-nav">
+    <li><a href="index.html#articles"><span>記事一覧</span></a></li>
+    <li><a href="index.html#profile"><span>投稿者について</span></a></li>
+    <li><a href="https://twitter.com/" target="_blank" class="twitter-link"><span>🐦 Twitter</span></a></li>
+  </ul></nav>
+</header>
+
+<div class="article-outer">
+  <nav class="breadcrumb">
+    <a href="index.html">🏠 ホーム</a><span>›</span>
+    <a href="index.html#articles">記事一覧</a><span>›</span>
+    <span>ミニマリストインテリアで心を整える</span>
+  </nav>
+
+  <div class="article-layout">
+    <main>
+      <div class="article-card-wrap">
+        <header class="article-header">
+          <div class="article-genre"><span class="genre-badge">🏡 ライフスタイル</span></div>
+          <h1 class="article-title">ミニマリストインテリアで心を整える</h1>
+          <div class="article-meta">
+            <span>📅 2024年11月5日</span><span>👤 Hikari Sato</span><span>⏱ 約6分</span>
+          </div>
+        </header>
+
+        <img src="https://picsum.photos/seed/minimal-interior/1200/600" alt="ミニマリストインテリア" class="article-hero-img">
+
+        <article class="article-body">
+          <p class="large-text">「物を減らすと、人生が豊かになる」——<strong>ミニマリズム</strong>はただの片付けではありません。<span class="highlight-text">心の余白を取り戻す</span>ための哲学です。今回は、美しく機能的なミニマリストインテリアを実現するための具体的なアプローチをご紹介します。</p>
+
+          <h2 id="section1">1. ミニマリズムとは何か</h2>
+          <p>ミニマリズムとは<strong>「本当に必要なものだけに囲まれる」</strong>ライフスタイルのこと。インテリアにおいては、少ない家具と装飾で最大の美しさを生み出すことを目指します。</p>
+          <blockquote>「完璧なデザインとは、これ以上何も加えられないことではなく、これ以上何も取り除けない状態のことだ」</blockquote>
+          <p><span class="teal-text">空間に「余白」を作ること</span>は、視覚的なノイズを減らし、心の安らぎをもたらします。研究によれば、整理された空間では<strong>集中力が40%向上</strong>するという結果も出ています。</p>
+          <img src="https://picsum.photos/seed/minimal-living/800/450" alt="ミニマルなリビング" class="inline-img">
+          <p class="img-caption">▲ 余白が美しさを生む。シンプルなリビングスペース。</p>
+
+          <h2 id="section2">2. ミニマリストデザインの3原則</h2>
+          <div class="principle-card">
+            <span class="principle-icon">🎨</span>
+            <div><div class="principle-title">原則1：ニュートラルカラーを基調とする</div><p style="margin:0;">白、ベージュ、グレー、自然木の色——これらのニュートラルカラーが空間を広く穏やかに見せます。アクセントカラーは<strong>全体の10〜20%以内</strong>に抑えるのがポイント。</p></div>
+          </div>
+          <div class="principle-card">
+            <span class="principle-icon">📦</span>
+            <div><div class="principle-title">原則2：機能と美しさを兼ねる</div><p style="margin:0;">ミニマリストインテリアでは<span class="teal-text">すべての物に「役割」と「美しさ」</span>の両方を求めます。収納が美しければ、それ自体がインテリアになります。</p></div>
+          </div>
+          <div class="principle-card">
+            <span class="principle-icon">🌿</span>
+            <div><div class="principle-title">原則3：自然素材を取り入れる</div><p style="margin:0;">木材、麻、綿、石——自然素材は<strong>温もりと質感</strong>をプラスし、無機質になりがちなミニマル空間に命を吹き込みます。</p></div>
+          </div>
+          <div class="img-half">
+            <img src="https://picsum.photos/seed/wood-texture/400/300" alt="木材テクスチャ">
+            <img src="https://picsum.photos/seed/plant-decor/400/300" alt="植物インテリア">
+          </div>
+
+          <h2 id="section3">3. エリア別・実践インテリアガイド</h2>
+          <h3 id="section3-1">3-1. リビングルーム</h3>
+          <p>リビングは家の「顔」。<strong>家具は3点まで</strong>を目安にしましょう。ソファ、ローテーブル、テレビボード——この3つだけで完結する空間を作ります。</p>
+          <div class="info-box">
+            <div class="info-box-title">🛋 リビングルームチェックリスト</div>
+            <ul class="checklist">
+              <li>ソファは低めのロータイプを選び、天井を高く見せる</li>
+              <li>ラグは部屋の広さの2/3以内のサイズにする</li>
+              <li>植物を1〜2点配置して生命感をプラス</li>
+              <li>照明は温白色（3000K前後）でくつろぎ感を演出</li>
+            </ul>
+          </div>
+
+          <h3 id="section3-2">3-2. 寝室</h3>
+          <p>寝室は<span class="highlight-text">「睡眠のための聖域」</span>。余計な刺激を排除し、心が休まる空間に。ベッド以外の家具は最小限に——<strong>サイドテーブル一つとスタンドライト</strong>があれば十分です。</p>
+          <img src="https://picsum.photos/seed/minimal-bedroom/800/450" alt="ミニマルな寝室" class="inline-img">
+          <p class="img-caption">▲ 余計なものを排除した寝室。深い眠りを誘う静寂の空間。</p>
+
+          <h3 id="section3-3">3-3. デスク周り</h3>
+          <p>在宅ワーク時代に重要なのがデスク周りの整理。<strong>モニターとノートPC、そして一輪の花</strong>だけで、驚くほど集中できる空間が生まれます。</p>
+          <div class="img-third">
+            <img src="https://picsum.photos/seed/desk-minimal/300/300" alt="ミニマルデスク1">
+            <img src="https://picsum.photos/seed/desk-plant/300/300" alt="ミニマルデスク2">
+            <img src="https://picsum.photos/seed/desk-lamp/300/300" alt="ミニマルデスク3">
+          </div>
+
+          <h2 id="section4">4. カラーパレットの選び方</h2>
+          <p>ミニマリストインテリアに最適な<strong>5色パレット</strong>の組み立て方。</p>
+          <div class="color-palette">
+            <div class="color-swatch" style="background:#f5f0e8;">オフホワイト</div>
+            <div class="color-swatch" style="background:#d4c5b0;">ベージュ</div>
+            <div class="color-swatch" style="background:#8b7355;">ウォームブラウン</div>
+            <div class="color-swatch" style="background:#4a5568;color:rgba(255,255,255,0.7);">チャコール</div>
+            <div class="color-swatch" style="background:#2d6a4f;color:rgba(255,255,255,0.7);">フォレストグリーン</div>
+          </div>
+          <p>この5色を<span class="teal-text">70:20:10のルール</span>で配色します。メインカラー(70%)、サブカラー(20%)、アクセントカラー(10%)。この比率が<strong>洗練された空間</strong>を生み出す黄金律です。</p>
+
+          <h2 id="section5">5. まとめ：心の豊かさを取り戻す</h2>
+          <p class="large-text">ミニマリストインテリアの本質は、<strong>物の量を減らすことで、体験の質を高める</strong>ことです。</p>
+          <p>今日から始められる一歩は、部屋の中で「これは本当に必要か？」と問い続けること。<span class="highlight-text">手放すことで得られる自由</span>を、ぜひ体験してみてください。空間が変わると、心も変わります。</p>
+          <img src="https://picsum.photos/seed/serene-room/800/400" alt="穏やかな空間" class="inline-img">
+          <p class="img-caption">▲ 整えられた空間が、穏やかな心をつくる。</p>
+        </article>
+
+        <nav class="article-nav">
+          <a href="article2.html" class="nav-btn prev"><span class="nav-btn-label">← 前の記事</span><span class="nav-btn-title">Python入門：プログラミングを始めよう</span></a>
+          <a href="article1.html" class="nav-btn next"><span class="nav-btn-label">次の記事 →</span><span class="nav-btn-title">東京のカフェ巡り完全ガイド2024</span></a>
+        </nav>
+        <div class="home-btn-wrap" style="padding-bottom:48px;">
+          <a href="index.html" class="btn btn-ghost">🏠 トップページへ戻る</a>
+        </div>
+      </div>
+    </main>
+
+    <aside class="article-sidebar">
+      <div class="toc-card">
+        <div class="toc-title">📋 目次</div>
+        <ul class="toc-list">
+          <li><a href="#section1">1. ミニマリズムとは何か</a></li>
+          <li><a href="#section2">2. ミニマリストデザインの3原則</a></li>
+          <li><a href="#section3">3. エリア別・実践ガイド</a></li>
+          <li class="toc-sub"><a href="#section3-1">3-1. リビングルーム</a></li>
+          <li class="toc-sub"><a href="#section3-2">3-2. 寝室</a></li>
+          <li class="toc-sub"><a href="#section3-3">3-3. デスク周り</a></li>
+          <li><a href="#section4">4. カラーパレットの選び方</a></li>
+          <li><a href="#section5">5. まとめ</a></li>
+        </ul>
+      </div>
+      <div class="toc-card">
+        <div class="toc-title">🏷 ジャンル</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="index.html#articles" style="text-decoration:none;"><span class="genre-badge" style="display:block;text-align:center;">🌏 旅行</span></a>
+          <a href="index.html#articles" style="text-decoration:none;"><span class="genre-badge" style="display:block;text-align:center;">💻 テクノロジー</span></a>
+          <a href="index.html#articles" style="text-decoration:none;"><span class="genre-badge" style="display:block;text-align:center;">🏡 ライフスタイル</span></a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logo">✦ Lumina</div>
+    <ul class="footer-links">
+      <li><a href="index.html">ホーム</a></li><li><a href="index.html#articles">記事一覧</a></li>
+      <li><a href="index.html#profile">著者について</a></li><li><a href="https://twitter.com/" target="_blank">Twitter</a></li>
+    </ul>
+    <p class="footer-copy">© 2024 Lumina Blog. All rights reserved. — Made with 💜</p>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
+<script>
+const header=document.getElementById('header'),btt=document.getElementById('backToTop');
+window.addEventListener('scroll',()=>{header.classList.toggle('scrolled',window.scrollY>80);btt.classList.toggle('visible',window.scrollY>300);});
+const headings=document.querySelectorAll('h2[id],h3[id]'),tocLinks=document.querySelectorAll('.toc-list a');
+const tocObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){tocLinks.forEach(l=>l.classList.remove('active'));const a=document.querySelector(`.toc-list a[href="#${e.target.id}"]`);if(a)a.classList.add('active');}});},{rootMargin:'-10% 0px -70% 0px'});
+headings.forEach(h=>tocObs.observe(h));
+</script>
+</body>
+</html>

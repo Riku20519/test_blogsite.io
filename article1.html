@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>東京のカフェ巡り完全ガイド2024 — Lumina Blog</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    body{padding-top:72px;background:var(--bg-soft);}
+
+    .article-outer{max-width:1200px;margin:0 auto;padding:40px 24px 80px;}
+
+    /* Layout: sidebar right, hidden on mobile */
+    .article-layout{display:grid;grid-template-columns:1fr 272px;gap:44px;align-items:start;}
+    @media(max-width:860px){
+      .article-layout{grid-template-columns:1fr;}
+      .article-sidebar{display:none;}
+    }
+
+    /* Breadcrumb */
+    .breadcrumb{display:flex;align-items:center;gap:8px;font-size:0.84rem;color:var(--text-muted);margin-bottom:32px;flex-wrap:wrap;font-weight:500;}
+    .breadcrumb a{color:var(--primary);text-decoration:none;transition:color 0.3s;}
+    .breadcrumb a:hover{color:#3730a3;}
+
+    /* Article card wrapper */
+    .article-card-wrap{background:#fff;border-radius:var(--radius-lg);box-shadow:var(--shadow-card);overflow:hidden;border:1px solid var(--glass-border);}
+
+    .article-header{padding:44px 52px 32px;border-bottom:1px solid rgba(99,102,241,0.1);}
+    @media(max-width:640px){.article-header{padding:28px 24px 22px;}}
+    .article-genre{margin-bottom:16px;}
+    .article-title{font-size:30px;font-weight:800;line-height:1.35;margin-bottom:22px;color:var(--text-primary);letter-spacing:-0.02em;text-align:center;
+        font-family: "M PLUS 1p", sans-serif;
+  font-weight: 700;
+  font-style: normal;}
+    .article-meta{display:flex;align-items:center;gap:20px;font-size:0.86rem;color:var(--text-muted);justify-content:center;flex-wrap:wrap;font-weight:500;
+     font-family: "M PLUS 1p", sans-serif;
+  font-weight: 500;
+  font-style: normal;}
+
+    .article-hero-img{width:100%;aspect-ratio:16/8;object-fit:cover;}
+
+    .article-body{padding:44px 52px 52px;}
+    @media(max-width:640px){.article-body{padding:28px 22px 36px;}}
+    .article-body p{margin-bottom:22px;font-size:1.02rem;line-height:2.3;color:var(--text-body);
+      font-family: "M PLUS 1p", sans-serif;
+  font-weight: 500;
+  font-style: normal;}
+    .article-body h2{font-size:1.5rem;font-weight:800;color:var(--text-primary);margin:50px 0 20px;padding-bottom:14px;position:relative;letter-spacing:-0.01em;
+    font-family: "M PLUS 1p", sans-serif;
+  font-weight: 700;
+  font-style: normal;}
+    .article-body h2::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--grad-main);border-radius:}
+    .article-body h3{font-size:1.12rem;font-weight:700;color:#3730a3;margin:32px 0 14px;}
+    .article-body strong{color:#4338ca;font-weight:700;}
+    .highlight-text{font-size:1.06em;color:#dc2626;font-weight:700;}
+    .large-text{font-size:1.14em;line-height:1.9;}
+    .article-body blockquote{margin:28px 0;padding:22px 28px;border-left:4px solid var(--primary);background:rgba(79,70,229,0.05);border-radius:0 var(--radius-sm) var(--radius-sm) 0;color:#4b5563;font-size:1.02rem;
+      font-family: "M PLUS 1p", sans-serif;
+  font-weight: 500;
+  font-style: normal;}
+    .article-body .inline-img{width:100%;border-radius:var(--radius-md);margin:36px 0;border:1px solid var(--glass-border);transition:var(--transition);display:block;}
+    .article-body .inline-img:hover{transform:scale(1.01);box-shadow:var(--glow-md);}
+    .article-body .img-caption{text-align:center;font-size:0.83rem;color:var(--text-muted);margin-top:-18px;margin-bottom:28px;font-weight:500;}
+    .article-body .img-half{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0;}
+    .article-body .img-half img{width:100%;border-radius:var(--radius-sm);border:1px solid var(--glass-border);}
+    .info-box{background:rgba(238, 237, 245, 0.05);border:1px solid rgba(79,70,229,0.2);border-radius:var(--radius-md);padding:24px 28px;margin:28px 0;}
+    .info-box-title{font-weight:800;color:var(--primary);margin-bottom:10px;font-size:0.92rem;letter-spacing:0.04em;}
+
+    /* Sidebar */
+    .article-sidebar{position:sticky;top:90px;}
+    .toc-card{background:#fff;border:1px solid var(--glass-border);border-radius:var(--radius-md);padding:24px;box-shadow:var(--shadow-card);margin-bottom:20px;}
+    .toc-title{font-size:0.88rem;font-weight:800;color:var(--text-primary);margin-bottom:16px;letter-spacing:0.05em;display:flex;align-items:center;gap:8px;
+      font-family: "M PLUS 1p", sans-serif;
+  font-weight: 700;
+  font-style: normal;}
+    .toc-list{list-style:none;display:flex;flex-direction:column;gap:2px;
+      font-family: "M PLUS 1p", sans-serif;
+  font-weight: 500;
+  font-style: normal;}
+    .toc-list a{display:block;padding:8px 12px;border-radius:var(--radius-sm);color:#6b7280;text-decoration:none;font-size:0.84rem;line-height:1.5;transition:var(--transition);border-left:2px solid transparent;font-weight:500;}
+    .toc-list a:hover,.toc-list a.active{color:var(--primary);background:rgba(79,70,229,0.07);border-left-color:var(--primary);}
+    .toc-list .toc-sub a{padding-left:24px;font-size:0.8rem;}
+
+    /* Article navigation */
+    .article-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:52px;padding:40px 52px 0;border-top:1px solid rgba(99,102,241,0.1);}
+    @media(max-width:640px){.article-nav{padding:32px 22px 0;grid-template-columns:1fr;}}
+    .nav-btn{background:#fff;border:1.5px solid var(--glass-border);border-radius:var(--radius-md);padding:18px 22px;text-decoration:none;transition:var(--transition);display:flex;flex-direction:column;gap:6px;box-shadow:var(--shadow-card);}
+    .nav-btn:hover{border-color:rgba(79,70,229,0.4);transform:translateY(-3px);box-shadow:var(--glow-sm);}
+    .nav-btn-label{font-size:0.76rem;color:var(--text-muted);letter-spacing:0.04em;font-weight:600;}
+    .nav-btn-title{font-size:0.92rem;color:var(--text-primary);font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .nav-btn.next{text-align:right;}
+    .home-btn-wrap{text-align:center;padding:28px 52px 0;}
+    @media(max-width:640px){.home-btn-wrap{padding:24px 22px 0;}}
+  </style>
+</head>
+<body>
+<div class="page-bg"><div class="orb orb-1"></div><div class="orb orb-2"></div></div>
+<div class="geo-shapes"><div class="geo-tri-1"></div><div class="geo-diamond-2"></div><div class="geo-ring-2"></div></div>
+
+<header class="site-header" id="header">
+  <a href="index.html" class="logo">✦ Lumina</a>
+  <nav><ul class="header-nav">
+    <li><a href="index.html#articles"><span>記事一覧</span></a></li>
+    <li><a href="index.html#profile"><span>投稿者について</span></a></li>
+    <li><a href="https://twitter.com/" target="_blank" class="twitter-link"><span>🐦 Twitter</span></a></li>
+  </ul></nav>
+</header>
+
+<div class="article-outer">
+  <nav class="breadcrumb">
+    <a href="index.html">🏠 ホーム</a><span>›</span>
+    <a href="index.html#articles">記事一覧</a><span>›</span>
+    <span>東京のカフェ巡り完全ガイド2024</span>
+  </nav>
+
+  <div class="article-layout">
+    <main>
+      <div class="article-card-wrap">
+        <header class="article-header">
+          <div class="article-genre"><span class="genre-badge">食べ物・飲食店</span></div>
+          <h1 class="article-title">新しくなった「絶品チーズバーガー」<br>浜大津アーカス店で食べてみました！【ゼッテリア】</h1>
+          <div class="article-meta">
+            <span>🕓 2026.3.20</span>
+          </div>
+        </header>
+
+        <img src="https://picsum.photos/seed/cafe-tokyo-hero/1200/600" alt="東京のカフェ" class="article-hero-img">
+
+        <article class="article-body">
+          <p class="large-text">ハンバーガーチェーンと聞いて真っ先に思い浮かべるのはマクドナルドですが、最近はほぼ1年ごとに値上げや、<strike>原材料の高騰によるスパチキの販売終了という悪手</strike> によって、競合他社であるバーガーキングやモスバーガーを食べる人も以前より増えたように感じます。</p>
+          <p>そこで今回は全国に約200店舗を構えるゼッテリアの人気商品を食べ、マクドナルドのハンバーガーの代わりになるのかどうか調べたいと思います。</p>
+
+          <h2 id="section1">ゼッテリアとは？</h2>
+          <p>大手ハンバーガーチェーンのロッテリアですが、2023年に“すき家”や“ココス”を運営するゼンショーHDへ売却されたことにより、全国のロッテリアは2026年春頃を目処にゼッテリアに変わるようです。</p>
+          <p>ゼッテリアは看板商品の「絶品バーガー」に特化していて、2026年3月現在で滋賀県内に2店舗<strong> (※草津店は4月上旬ごろオープン予定) </strong>あるようです。</p>
+          <p>気になる値段ですが、「絶品ビーフバーガー」のセットは<span class="highlight-text"> 890円～(ポテトM・ドリンクM付き)、</span>「絶品チーズバーガー」のセットは<span class="highlight-text"> 940円～(ポテトM・ドリンクM付き) </span>とマクドナルドやバーガーキングと比べるとやや割高に感じてしまいます。</p>
+          <blockquote>絶品ビーフバーガー 公式サイト<a href="https://www.zetteria.jp/menu/zeppin010002.html">https://www.zetteria.jp/menu/zeppin010002.html</a><br>絶品チーズバーガー 公式サイト<a href>https://www.zetteria.jp/menu/zeppin010001.html</a></blockquote>
+          <img src="bk_menu.png" alt="バーガーキングのメニュー" class="inline-img">
+          <p class="img-caption">▲ ゼッテリアのメニューの一部。アプリクーポンを使い安く買うこともできる。</p>
+
+          <h2 id="section2">名前について</h2>
+          <h3 id="section2-1">2-1. 渋谷・代官山エリア</h3>
+          <p>代官山は「東京のパリ」とも呼ばれ、洗練されたカフェが軒を連ねます。特に注目なのが<strong>スペシャルティコーヒー専門店の集積</strong>。シングルオリジンの豆を丁寧にハンドドリップで提供するショップが多く、コーヒーマニア必訪のエリアです。</p>
+          <div class="info-box">
+            <div class="info-box-title">📍 代官山おすすめスポット</div>
+            <p style="margin:0;">・ログロード蔦屋書店内のカフェ — 本と珈琲の融合空間<br>・旧山手通り沿いのナチュラルカフェ — テラス席からの眺めが絶景<br>・サードウェーブ系スペシャルティショップ — 豆の産地を楽しむ</p>
+          </div>
+
+          <h3 id="section2-2">2-2. 下北沢エリア</h3>
+          <p>下北沢は<span class="highlight-text">サブカルチャーとカフェが融合した</span>独特の雰囲気を持つエリア。古着屋と音楽ショップに囲まれた路地を歩いていると、突如として素敵なカフェに出会えます。</p>
+          <div class="img-half">
+            <img src="https://picsum.photos/seed/shimokitazawa-cafe/400/300" alt="下北沢カフェ">
+            <img src="https://picsum.photos/seed/vintage-coffee/400/300" alt="ヴィンテージカフェ">
+          </div>
+
+          <h3 id="section2-3">2-3. 浅草・蔵前エリア</h3>
+          <p>浅草から蔵前にかけては<strong>クラフト文化とカフェ</strong>が融合したエリア。職人が一つひとつ丁寧に作る革製品のショップと、同じ精神で珈琲を淹れるカフェが共存しています。</p>
+          <img src="https://picsum.photos/seed/asakusa-street/800/400" alt="蔵前の街並み" class="inline-img">
+          <p class="img-caption">▲ 蔵前の路地裏。クラフト感溢れる街並みが心地よい。</p>
+
+          <h2 id="section3">3. カフェ巡りの極意</h2>
+          <p><strong>① 平日の午前中を狙う</strong><br>人気店の多くは週末に長蛇の列ができます。平日午前10〜11時頃が最も空いており、スタッフとの会話も楽しめます。</p>
+          <p><strong>② Googleマップのリストを活用する</strong><br>エリアごとにリストを作成し、効率よく回るルートを計画。徒歩15〜20分圏内に3〜4店舗まとめるのがベスト。</p>
+          <p><strong>③ SNSより口コミを重視する</strong><br>写真映えする店より、地元の人が日常的に通う<span class="highlight-text">「生活に根ざしたカフェ」</span>に本当の宝が眠っています。</p>
+          <img src="https://picsum.photos/seed/coffee-beans/800/450" alt="コーヒー豆" class="inline-img">
+          <p class="img-caption">▲ 厳選されたスペシャルティコーヒーの豆。産地によって風味が大きく異なる。</p>
+
+          <h2 id="section4">4. まとめ：東京カフェの未来</h2>
+          <p class="large-text">東京のカフェシーンは常に進化しています。<strong>スペシャルティコーヒーの普及</strong>、<strong>サステナブルな取り組み</strong>、そして<strong>地域文化との融合</strong>——これらがこれからの東京カフェを形作るでしょう。</p>
+          <p>次のカフェ巡りでは、コーヒーの味だけでなく、その空間・人・物語にも目を向けてみてください。一杯のコーヒーがより豊かな体験に変わるはずです。</p>
+        </article>
+
+        <nav class="article-nav">
+          <a href="article3.html" class="nav-btn prev"><span class="nav-btn-label">← 前の記事</span><span class="nav-btn-title">ミニマリストインテリアで心を整える</span></a>
+          <a href="article2.html" class="nav-btn next"><span class="nav-btn-label">次の記事 →</span><span class="nav-btn-title">Python入門：プログラミングを始めよう</span></a>
+        </nav>
+        <div class="home-btn-wrap" style="padding-bottom:48px;">
+          <a href="index.html" class="btn btn-ghost">🏠 トップページへ戻る</a>
+        </div>
+      </div>
+    </main>
+
+    <aside class="article-sidebar">
+      <div class="toc-card">
+        <div class="toc-title">📋 目次</div>
+        <ul class="toc-list">
+          <li><a href="#section1">1. なぜ東京のカフェが特別なのか</a></li>
+          <li><a href="#section2">2. エリア別おすすめカフェ</a></li>
+          <li class="toc-sub"><a href="#section2-1">2-1. 渋谷・代官山エリア</a></li>
+          <li class="toc-sub"><a href="#section2-2">2-2. 下北沢エリア</a></li>
+          <li class="toc-sub"><a href="#section2-3">2-3. 浅草・蔵前エリア</a></li>
+          <li><a href="#section3">3. カフェ巡りの極意</a></li>
+          <li><a href="#section4">4. まとめ</a></li>
+        </ul>
+      </div>
+      <div class="toc-card">
+        <div class="toc-title">🏷 ジャンル</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <a href="index.html#articles" style="text-decoration:none;"><span class="genre-badge" style="display:block;text-align:center;">🌏 旅行</span></a>
+          <a href="index.html#articles" style="text-decoration:none;"><span class="genre-badge" style="display:block;text-align:center;">💻 テクノロジー</span></a>
+          <a href="index.html#articles" style="text-decoration:none;"><span class="genre-badge" style="display:block;text-align:center;">🏡 ライフスタイル</span></a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logo">✦ Lumina</div>
+    <ul class="footer-links">
+      <li><a href="index.html">ホーム</a></li><li><a href="index.html#articles">記事一覧</a></li>
+      <li><a href="index.html#profile">著者について</a></li><li><a href="https://twitter.com/" target="_blank">Twitter</a></li>
+    </ul>
+    <p class="footer-copy">© 2024 Lumina Blog. All rights reserved. — Made with 💜</p>
+  </div>
+</footer>
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
+
+<script>
+const header=document.getElementById('header'),btt=document.getElementById('backToTop');
+window.addEventListener('scroll',()=>{header.classList.toggle('scrolled',window.scrollY>80);btt.classList.toggle('visible',window.scrollY>300);});
+const headings=document.querySelectorAll('h2[id],h3[id]'),tocLinks=document.querySelectorAll('.toc-list a');
+const tocObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){tocLinks.forEach(l=>l.classList.remove('active'));const a=document.querySelector(`.toc-list a[href="#${e.target.id}"]`);if(a)a.classList.add('active');}});},{rootMargin:'-10% 0px -70% 0px'});
+headings.forEach(h=>tocObs.observe(h));
+</script>
+</body>
+</html>
